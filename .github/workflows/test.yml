@@ -1,0 +1,12 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test suite
+        shell: pwsh
+        run: ./tests/run-tests.ps1

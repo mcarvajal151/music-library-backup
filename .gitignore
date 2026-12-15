@@ -1,0 +1,9 @@
+# Run logs and reports
+logs/
+*.log
+duplicates_*.csv
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
