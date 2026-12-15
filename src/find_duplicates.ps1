@@ -4,8 +4,15 @@
 
 param(
     [Parameter(Mandatory = $true)][string]$Library,
-    [string]$OutDir = (Join-Path $PSScriptRoot "logs")
+    [string]$OutDir
 )
+
+# Default the report folder to "logs" next to this script.
+# (Computed here, not in param(), because $PSScriptRoot can be empty inside a param default.)
+if (-not $OutDir) {
+    $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $OutDir = Join-Path $scriptDir "logs"
+}
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $stamp  = Get-Date -Format "yyyy-MM-dd"
